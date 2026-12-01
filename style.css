@@ -1,0 +1,222 @@
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+:root {
+    --cor-fundo: #0f172a;       /* Azul bem escuro */
+    --cor-texto: #f8fafc;       /* Branco suave */
+    --cor-destaque: #38bdf8;    /* Azul claro tech */
+    --cor-hover: #1e293b;       /* Fundo ao passar o mouse */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Estilização principal do cabeçalho (funciona tanto com <header> quanto <head>) */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    padding: 16px 5%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Título / Logo */
+.titulo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cor-destaque);
+    letter-spacing: -0.5px;
+    cursor: pointer;
+}
+
+/* Links de navegação centrais */
+.link-navegacao {
+    display: flex;
+    gap: 28px;
+}
+
+.link-navegacao a,
+.link-navegacao p {
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Efeito de linha animada abaixo do link */
+.link-navegacao a::after,
+.link-navegacao p::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--cor-destaque);
+    transition: width 0.3s ease;
+}
+
+.link-navegacao a:hover,
+.link-navegacao p:hover {
+    color: var(--cor-destaque);
+}
+
+.link-navegacao a:hover::after,
+.link-navegacao p:hover::after {
+    width: 100%;
+}
+
+/* Área dos ícones à direita */
+.dados {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dados a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.dados a:hover {
+    background-color: var(--cor-hover);
+    color: var(--cor-destaque);
+    transform: translateY(-2px);
+}
+
+.material-symbols-outlined {
+    font-size: 22px;
+}
+
+/* Responsividade para celulares e tablets */
+@media (max-width: 768px) {
+    header, head {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .link-navegacao {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        border-top: 1px solid var(--cor-hover);
+        padding-top: 12px;
+        gap: 20px;
+    }
+}
+
+/*css dos cards*/
+
+
+ 
+
+    section .titulo-seção{
+        text-align: center;
+        margin: 32px 0 32px;
+    }
+
+    .promocao{
+     width: 100%;
+     height: auto;
+    }
+
+    .promocao .produtos{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        margin-bottom: 50px;
+    }
+
+    .promocao > .produtos > .produto {
+    min-width: 0; /* permite encolherem para caber na mesma linha */
+    display: flex;
+    flex-direction: column;
+    background-color: #f8fafc;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 10px 5px 30px gray;
+    cursor: pointer;
+    transition: all 0.25 ease;
+    margin: 5px;
+    }
+
+    .promocao > .produtos > .produto:active{
+        transform: scale(0.96);
+    }
+
+    .promocao .produtos .produto p{
+    font-size: 0.75rem;
+    font-weight: 500;
+    }
+
+     .promocao > .produtos > .produto h3{
+    font-size: 0.75rem;
+    font-weight: 700;
+     }
+
+
+    .promocao .produtos .produto img {
+    width: 75px;
+    height: 75px;
+    display: block;
+    margin: 0 auto;
+}
+
+main > h1{
+    text-align: center;
+    margin-top: 25px;
+    
+}
+
+main > .categorias{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+main > .categorias > .tipo{
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    padding: 50px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+
+main > .categorias .tipo{
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+main > .categorias .tipo:hover{
+    background-color: var(--cor-hover);
+    color: var(--cor-destaque);
+    transform: translateY(-2px);
+}
+
+main > .categorias >.tipo  >a{
+ text-decoration: none;
+}
